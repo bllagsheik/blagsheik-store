@@ -1238,6 +1238,20 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
 }
 
 </style>
+
+/* BlagSheik inspired banner carousel + horizontal category rail */
+.blagsheik-home-carousel{display:block;position:relative;max-width:1150px;margin:26px auto 24px;padding:0;border-radius:22px;overflow:hidden;min-height:360px;background:#173d31;color:#fff;border:1px solid rgba(177,138,69,.38);box-shadow:0 15px 34px rgba(20,40,30,.12)}
+.bs-banner-track{position:relative;min-height:360px}
+.bs-banner-slide{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;padding:40px 6%;opacity:0;visibility:hidden;transform:translateX(22px);transition:opacity .65s ease,transform .65s ease,visibility .65s;background:linear-gradient(110deg,#173d31 0%,#225641 65%,#a47b35 150%)}
+.bs-banner-slide.is-active{opacity:1;visibility:visible;transform:translateX(0);position:relative}
+.bs-banner-slide:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.08),transparent 38%)}
+.bs-banner-copy{position:relative;z-index:1}.bs-banner-copy .eyebrow{color:#dfbd7b}.bs-banner-copy h1{font-size:clamp(30px,4vw,48px);line-height:1.12;color:#fff;margin:12px 0 16px}.bs-banner-copy h1 span{color:#e1bc76}.bs-banner-copy p{color:#e4ebe5;max-width:440px;margin-bottom:22px}.bs-banner-slide img{width:100%;height:280px;object-fit:contain;background:rgba(255,255,255,.94);padding:12px;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.18);position:relative;z-index:1}
+.bs-banner-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;border:1px solid rgba(255,255,255,.32);width:42px;height:42px;border-radius:50%;background:rgba(14,30,23,.58);color:#fff;font-size:26px;cursor:pointer;display:grid;place-items:center;transition:background .2s}.bs-banner-arrow:hover{background:#a47b35}.bs-prev{left:12px}.bs-next{right:12px}
+.bs-banner-dots{position:absolute;z-index:3;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px}.bs-banner-dots button{width:9px;height:9px;border:1px solid #fff;border-radius:50%;padding:0;background:transparent;cursor:pointer}.bs-banner-dots button.is-active{background:#d7ad62;width:24px;border-radius:9px;border-color:#d7ad62}
+.bs-category-section{max-width:1150px;margin:38px auto 48px;padding:0 20px}.bs-category-heading{text-align:center;margin-bottom:20px}.bs-category-heading h2{margin:4px 0;font-size:28px;color:#25221c}.bs-category-heading p{color:#6c756f;margin:0}.bs-category-track{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c5a36a #eee9df}.bs-category-tile{scroll-snap-align:start;flex:0 0 190px;border:1px solid #e7dece;background:#fff;border-radius:16px;padding:10px 10px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;cursor:pointer;color:#173d31;box-shadow:0 5px 16px rgba(30,40,30,.055);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.bs-category-tile:hover,.bs-category-tile:focus-visible{transform:translateY(-4px);border-color:#b28b48;box-shadow:0 10px 24px rgba(30,40,30,.1);outline:none}.bs-category-tile img{width:100%;height:145px;object-fit:cover;border-radius:10px;background:#f6f2e9}.bs-category-tile span{font-weight:750;font-size:15px}.bs-category-tile small{color:#788079;font-size:12px}
+@media(max-width:700px){.blagsheik-home-carousel{margin:18px 12px;border-radius:16px;min-height:unset}.bs-banner-track{min-height:500px}.bs-banner-slide{min-height:500px;grid-template-columns:1fr;gap:8px;padding:28px 22px 50px;text-align:center}.bs-banner-copy p{margin-left:auto;margin-right:auto}.bs-banner-slide img{height:210px}.bs-banner-copy h1{font-size:34px}.bs-banner-arrow{width:34px;height:34px;font-size:22px}.bs-prev{left:8px}.bs-next{right:8px}.bs-category-section{margin:28px auto 38px;padding:0 12px}.bs-category-tile{flex-basis:156px}.bs-category-tile img{height:125px}}
+@media(prefers-reduced-motion:reduce){.bs-banner-slide{transition:none}.bs-category-tile{transition:none}}
+
 </head>
 
 <body>
@@ -1255,24 +1269,25 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
   </header>
 
   <main>
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Welcome to BlagSheik</div>
-
-        <h1>Quality Products.<br>Better Everyday Living.</h1>
-
-        <p>
-          Discover useful products, thoughtful designs,
-          and quality you can shop for with confidence.
-        </p>
-
-        <a class="btn" href="#products">Explore Products</a>
-      </div>
-
-      <img
-        src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80"
-        alt="Carefully selected fashion products">
-    </section>
+    <section class="hero blagsheik-home-carousel" aria-label="Featured BlagSheik promotions">
+  <div class="bs-banner-track">
+    <article class="bs-banner-slide is-active" data-slide="0">
+      <div class="bs-banner-copy"><span class="eyebrow">BLAGSHEIK • GROOMING ESSENTIALS</span><h1>Everyday Care.<br><span>Sharper Confidence.</span></h1><p>Discover practical grooming essentials selected for your everyday routine.</p><a class="btn" href="./products/product-1.html">Explore Grooming</a></div>
+      <img src="./image/product-1.jpg" alt="Kemei 3-in-1 Grooming Kit" fetchpriority="high">
+    </article>
+    <article class="bs-banner-slide" data-slide="1">
+      <div class="bs-banner-copy"><span class="eyebrow">TIME • STYLE • SMARTER LIVING</span><h1>Stay Connected.<br><span>Look Your Best.</span></h1><p>Bring style and everyday convenience together with our featured smartwatch.</p><a class="btn" href="./products/product-2.html">Discover the Watch</a></div>
+      <img src="./image/product-2.jpg" alt="Premium Gold Bluetooth Calling Smart Watch" loading="lazy">
+    </article>
+    <article class="bs-banner-slide" data-slide="2">
+      <div class="bs-banner-copy"><span class="eyebrow">HOME & EVERYDAY PICKS</span><h1>Thoughtful Finds.<br><span>Better Everyday.</span></h1><p>Browse useful essentials for your home and personal style.</p><a class="btn" href="#products">Shop the Collection</a></div>
+      <img src="./image/product-4.jpg" alt="Multifunctional electric cooking pot" loading="lazy">
+    </article>
+  </div>
+  <button class="bs-banner-arrow bs-prev" type="button" aria-label="Previous banner">‹</button>
+  <button class="bs-banner-arrow bs-next" type="button" aria-label="Next banner">›</button>
+  <div class="bs-banner-dots" aria-label="Choose featured banner"><button type="button" aria-label="Show banner 1" class="is-active" data-dot="0"></button><button type="button" aria-label="Show banner 2" data-dot="1"></button><button type="button" aria-label="Show banner 3" data-dot="2"></button></div>
+</section>
 
     <section class="trust-strip" aria-label="Shopping benefits">
       <div class="trust-item">Genuine Products<small>Quality-focused selection</small></div>
@@ -1282,6 +1297,16 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
     </section>
 
 
+    <section class="bs-category-section" aria-label="Shop by category">
+  <div class="bs-category-heading"><span class="eyebrow">FIND YOUR FAVORITES</span><h2>Shop by Category</h2><p>Browse a collection that fits your everyday needs.</p></div>
+  <div class="bs-category-track">
+    <button class="bs-category-tile" data-shop-category="grooming"><img src="./image/product-1.jpg" alt="" loading="lazy"><span>Grooming</span><small>Care &amp; style</small></button>
+    <button class="bs-category-tile" data-shop-category="watches"><img src="./image/product-2.jpg" alt="" loading="lazy"><span>Watches</span><small>Time &amp; tech</small></button>
+    <button class="bs-category-tile" data-shop-category="bags"><img src="./image/product-3.jpg" alt="" loading="lazy"><span>Bags</span><small>Everyday elegance</small></button>
+    <button class="bs-category-tile" data-shop-category="home"><img src="./image/product-4.jpg" alt="" loading="lazy"><span>Home &amp; Kitchen</span><small>Useful essentials</small></button>
+    <button class="bs-category-tile" data-shop-category="all"><img src="./image/product-5.jpg" alt="" loading="lazy"><span>Shop All</span><small>Explore everything</small></button>
+  </div>
+</section>
     <section class="featured-section" id="featured-products" aria-labelledby="featured-title">
       <div class="section-heading">
         <div class="eyebrow">Handpicked for You</div>
@@ -1995,6 +2020,33 @@ function buildOrderMessage() {
     },{threshold:0.12,rootMargin:"0px 0px -35px 0px"});
     targets.forEach(el=>observer.observe(el));
   })();
+
+  
+  // Featured banner auto-rotation with pause on hover/focus
+  (function(){
+    const slides=Array.from(document.querySelectorAll(".bs-banner-slide"));
+    const dots=Array.from(document.querySelectorAll("[data-dot]"));
+    if(!slides.length)return;
+    let active=0,timer;
+    function show(i){active=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle("is-active",n===active));dots.forEach((d,n)=>d.classList.toggle("is-active",n===active));}
+    function start(){clearInterval(timer);timer=setInterval(()=>show(active+1),6000);}
+    document.querySelector(".bs-next").addEventListener("click",()=>{show(active+1);start();});
+    document.querySelector(".bs-prev").addEventListener("click",()=>{show(active-1);start();});
+    dots.forEach(d=>d.addEventListener("click",()=>{show(Number(d.dataset.dot));start();}));
+    const carousel=document.querySelector(".blagsheik-home-carousel");
+    carousel.addEventListener("mouseenter",()=>clearInterval(timer));carousel.addEventListener("mouseleave",start);
+    carousel.addEventListener("focusin",()=>clearInterval(timer));carousel.addEventListener("focusout",start);
+    show(0);start();
+  })();
+  // Category tiles apply the existing product filter
+  document.querySelectorAll("[data-shop-category]").forEach(tile=>{
+    tile.addEventListener("click",()=>{
+      const filter=document.getElementById("product-category");
+      filter.value=tile.dataset.shopCategory;
+      filterProducts();
+      document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
 
   </script>
 
