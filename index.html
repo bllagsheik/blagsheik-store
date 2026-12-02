@@ -1264,20 +1264,52 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
 @media(max-width:560px){.bs-featured-note{font-size:12px}.bs-featured-arrows button{width:34px;height:34px}.featured-grid.bs-featured-track{gap:12px}.featured-grid.bs-featured-track .featured-card{flex-basis:78%}}
 @media(prefers-reduced-motion:reduce){.featured-grid.bs-featured-track{scroll-behavior:auto}.bs-featured-arrows button{transition:none}}
 
+
+/* Premium sticky header and accessible mobile navigation */
+.bs-site-header{position:sticky;top:0;z-index:100;background:rgba(250,248,242,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(177,138,69,.35);box-shadow:0 5px 20px rgba(24,44,33,.07);padding:8px 5%;transition:background .25s,box-shadow .25s}
+.bs-topbar{min-height:66px;gap:28px}
+.bs-brand-link{display:flex;align-items:center;flex:0 0 auto}
+.bs-site-header .brand-logo{width:190px;max-height:62px;object-fit:contain}
+.bs-primary-nav{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:1}
+.bs-primary-nav a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:999px;color:#244236;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.bs-primary-nav a:hover,.bs-primary-nav a:focus-visible{background:#e9e4d8;color:#946c2c;outline:none}
+.bs-primary-nav a[aria-current="page"]{color:#176344;background:#e9f0e9}
+.bs-primary-nav .bs-cart-link{background:#173d31;color:#fff;padding:10px 17px}
+.bs-primary-nav .bs-cart-link:hover{background:#285b45;color:#fff;transform:translateY(-1px)}
+.bs-cart-count{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:50px;background:#d7ad62;color:#173d31;font-size:11px;font-weight:800}
+.bs-menu-toggle{display:none}
+@media(max-width:700px){
+ .bs-site-header{padding:6px 14px}
+ .bs-topbar{min-height:56px;gap:12px;flex-wrap:wrap}
+ .bs-site-header .brand-logo{width:155px;max-height:52px}
+ .bs-menu-toggle{margin-left:auto;display:flex;width:43px;height:43px;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:1px solid #d8c9ad;border-radius:12px;background:#fff;color:#173d31;cursor:pointer}
+ .bs-menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:#173d31;transition:transform .2s,opacity .2s}
+ .bs-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+ .bs-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+ .bs-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+ .bs-primary-nav{display:none;flex:0 0 100%;width:100%;padding:9px;margin:0 0 5px;flex-direction:column;align-items:stretch;gap:5px;border:1px solid #e6dece;border-radius:15px;background:#fff;box-shadow:0 12px 25px rgba(25,45,34,.08)}
+ .bs-primary-nav.is-open{display:flex}
+ .bs-primary-nav a{justify-content:flex-start;width:100%;padding:12px 14px;border-radius:10px;font-size:14px}
+ .bs-primary-nav .bs-cart-link{justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.bs-site-header,.bs-primary-nav a,.bs-menu-toggle span{transition:none}}
+
 </style>
 
 </head>
 
 <body>
 
-  <header>
-    <div class="topbar">
-      <a href="./index.html" aria-label="BlagSheik Home"><img src="./image/blagsheik-logo-transparent.png" alt="BlagSheik - Your Style. Your World." class="brand-logo"></a>
-
-      <nav>
-        <a href="#">Home</a>
+  <header class="bs-site-header">
+    <div class="topbar bs-topbar">
+      <a href="./index.html" aria-label="BlagSheik Home" class="bs-brand-link"><img src="./image/blagsheik-logo-transparent.png" alt="BlagSheik - Your Style. Your World." class="brand-logo"></a>
+      <button class="bs-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="bs-primary-nav"><span></span><span></span><span></span></button>
+      <nav id="bs-primary-nav" class="bs-primary-nav" aria-label="Main navigation">
+        <a href="./index.html" aria-current="page">Home</a>
         <a href="#products">Products</a>
-        <a href="#cart">My Cart (<span id="cart-count">0</span>)</a>
+        <a href="#featured-products">Featured</a>
+        <a href="#faq">FAQs</a>
+        <a href="#cart" class="bs-cart-link">My Cart <span class="bs-cart-count" id="cart-count">0</span></a>
       </nav>
     </div>
   </header>
@@ -2073,6 +2105,24 @@ function buildOrderMessage() {
     function distance(){const card=track.querySelector(".featured-card");return card?card.getBoundingClientRect().width+18:track.clientWidth*.8;}
     previous.addEventListener("click",()=>track.scrollBy({left:-distance(),behavior:"smooth"}));
     next.addEventListener("click",()=>track.scrollBy({left:distance(),behavior:"smooth"}));
+  })();
+
+  
+  // Accessible mobile navigation: toggle, close after selection, and Escape key.
+  (function(){
+    const toggle=document.querySelector(".bs-menu-toggle");
+    const nav=document.getElementById("bs-primary-nav");
+    if(!toggle||!nav)return;
+    function closeMenu(){toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation menu");nav.classList.remove("is-open");}
+    toggle.addEventListener("click",()=>{
+      const open=toggle.getAttribute("aria-expanded")!=="true";
+      toggle.setAttribute("aria-expanded",String(open));
+      toggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");
+      nav.classList.toggle("is-open",open);
+    });
+    nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("is-open")){closeMenu();toggle.focus();}});
+    window.addEventListener("resize",()=>{if(window.innerWidth>700)closeMenu();});
   })();
 
   </script>
