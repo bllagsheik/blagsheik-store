@@ -1303,6 +1303,18 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
 @media(max-width:480px){.bs-announcement-bar{min-height:32px;padding:5px 8px}.bs-announcement-message{font-size:10.5px;letter-spacing:.02em}.bs-announcement-inner{gap:7px}}
 @media(prefers-reduced-motion:reduce){.bs-announcement-message{transition:none}}
 
+
+/* Premium BlagSheik benefits strip directly beneath the hero */
+.trust-strip.bs-benefit-strip{max-width:1150px;margin:0 auto 42px;padding:0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bs-benefit-card{min-width:0;display:flex;align-items:center;gap:12px;padding:17px 14px;background:linear-gradient(145deg,#fff 0%,#f8f5ed 100%);border:1px solid #e8dfce;border-radius:15px;box-shadow:0 7px 20px rgba(32,48,37,.055);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.bs-benefit-card:hover{transform:translateY(-3px);border-color:#c6a66c;box-shadow:0 11px 25px rgba(32,48,37,.09)}
+.bs-benefit-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#173d31;color:#e4c27e;font-size:20px;font-weight:800}
+.bs-benefit-card h2{margin:0 0 4px;color:#173d31;font-size:13px;line-height:1.3;font-weight:800}
+.bs-benefit-card p{margin:0;color:#727970;font-size:11px;line-height:1.45}
+@media(max-width:900px){.trust-strip.bs-benefit-strip{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.trust-strip.bs-benefit-strip{padding:0 12px;gap:9px;margin-bottom:30px}.bs-benefit-card{padding:12px 10px;gap:9px;border-radius:12px}.bs-benefit-icon{flex-basis:32px;width:32px;height:32px;font-size:17px;border-radius:10px}.bs-benefit-card h2{font-size:11.5px}.bs-benefit-card p{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.bs-benefit-card{transition:none}}
+
 </style>
 
 </head>
@@ -1351,11 +1363,23 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
   <div class="bs-banner-dots" aria-label="Choose featured banner"><button type="button" aria-label="Show banner 1" class="is-active" data-dot="0"></button><button type="button" aria-label="Show banner 2" data-dot="1"></button><button type="button" aria-label="Show banner 3" data-dot="2"></button></div>
 </section>
 
-    <section class="trust-strip" aria-label="Shopping benefits">
-      <div class="trust-item">Genuine Products<small>Quality-focused selection</small></div>
-      <div class="trust-item">Clear Pricing<small>Prices shown upfront</small></div>
-      <div class="trust-item">Easy Ordering<small>WhatsApp &amp; Messenger</small></div>
-      <div class="trust-item">Payment Options<small>COD or bKash Personal</small></div>
+    <section class="trust-strip bs-benefit-strip" aria-label="BlagSheik shopping benefits">
+      <article class="bs-benefit-card">
+        <span class="bs-benefit-icon" aria-hidden="true">✓</span>
+        <div><h2>Genuine Product Focus</h2><p>Thoughtfully selected everyday products</p></div>
+      </article>
+      <article class="bs-benefit-card">
+        <span class="bs-benefit-icon" aria-hidden="true">৳</span>
+        <div><h2>Clear, Upfront Prices</h2><p>See product prices before ordering</p></div>
+      </article>
+      <article class="bs-benefit-card">
+        <span class="bs-benefit-icon" aria-hidden="true">✉</span>
+        <div><h2>Easy Personal Ordering</h2><p>Order through WhatsApp or Messenger</p></div>
+      </article>
+      <article class="bs-benefit-card">
+        <span class="bs-benefit-icon" aria-hidden="true">⌂</span>
+        <div><h2>Delivery Across Bangladesh</h2><p>Delivery charge confirmed with your order</p></div>
+      </article>
     </section>
 
 
