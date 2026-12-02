@@ -1251,6 +1251,19 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
 .bs-category-section{max-width:1150px;margin:38px auto 48px;padding:0 20px}.bs-category-heading{text-align:center;margin-bottom:20px}.bs-category-heading h2{margin:4px 0;font-size:28px;color:#25221c}.bs-category-heading p{color:#6c756f;margin:0}.bs-category-track{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c5a36a #eee9df}.bs-category-tile{scroll-snap-align:start;flex:0 0 190px;border:1px solid #e7dece;background:#fff;border-radius:16px;padding:10px 10px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;cursor:pointer;color:#173d31;box-shadow:0 5px 16px rgba(30,40,30,.055);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.bs-category-tile:hover,.bs-category-tile:focus-visible{transform:translateY(-4px);border-color:#b28b48;box-shadow:0 10px 24px rgba(30,40,30,.1);outline:none}.bs-category-tile img{width:100%;height:145px;object-fit:cover;border-radius:10px;background:#f6f2e9}.bs-category-tile span{font-weight:750;font-size:15px}.bs-category-tile small{color:#788079;font-size:12px}
 @media(max-width:700px){.blagsheik-home-carousel{margin:18px 12px;border-radius:16px;min-height:unset}.bs-banner-track{min-height:500px}.bs-banner-slide{min-height:500px;grid-template-columns:1fr;gap:8px;padding:28px 22px 50px;text-align:center}.bs-banner-copy p{margin-left:auto;margin-right:auto}.bs-banner-slide img{height:210px}.bs-banner-copy h1{font-size:34px}.bs-banner-arrow{width:34px;height:34px;font-size:22px}.bs-prev{left:8px}.bs-next{right:8px}.bs-category-section{margin:28px auto 38px;padding:0 12px}.bs-category-tile{flex-basis:156px}.bs-category-tile img{height:125px}}
 @media(prefers-reduced-motion:reduce){.bs-banner-slide{transition:none}.bs-category-tile{transition:none}}
+
+/* Featured products horizontal shopping carousel */
+.bs-featured-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.bs-featured-note{font-size:13px;color:#727970}
+.bs-featured-arrows{display:flex;gap:8px}
+.bs-featured-arrows button{width:38px;height:38px;border:1px solid #d9c9aa;border-radius:50%;background:#fff;color:#173d31;font-size:23px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.bs-featured-arrows button:hover{background:#173d31;border-color:#173d31;color:#fff;transform:translateY(-2px)}
+.featured-grid.bs-featured-track{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#b99559 #eee9df}
+.featured-grid.bs-featured-track .featured-card{flex:0 0 calc((100% - 54px)/4);min-width:0;scroll-snap-align:start}
+@media(max-width:900px){.featured-grid.bs-featured-track .featured-card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:560px){.bs-featured-note{font-size:12px}.bs-featured-arrows button{width:34px;height:34px}.featured-grid.bs-featured-track{gap:12px}.featured-grid.bs-featured-track .featured-card{flex-basis:78%}}
+@media(prefers-reduced-motion:reduce){.featured-grid.bs-featured-track{scroll-behavior:auto}.bs-featured-arrows button{transition:none}}
+
 </style>
 
 </head>
@@ -1314,7 +1327,8 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
         <h2 id="featured-title">Featured Products</h2>
         <p>Take a look at some of our popular picks.</p>
       </div>
-      <div class="featured-grid">
+      <div class="bs-featured-carousel-controls"><span class="bs-featured-note">Explore our handpicked selection</span><div class="bs-featured-arrows"><button type="button" class="bs-featured-prev" aria-label="Scroll featured products left">‹</button><button type="button" class="bs-featured-next" aria-label="Scroll featured products right">›</button></div></div>
+      <div class="featured-grid bs-featured-track">
         <a class="featured-card" href="./products/product-1.html">
           <img src="./image/product-1.jpg" alt="Kemei KM-6330 3-in-1 Grooming Kit" loading="lazy">
           <div class="featured-card-info">
@@ -2048,6 +2062,18 @@ function buildOrderMessage() {
       document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});
     });
   });
+
+  
+  // Featured products carousel controls
+  (function(){
+    const track=document.querySelector(".bs-featured-track");
+    const previous=document.querySelector(".bs-featured-prev");
+    const next=document.querySelector(".bs-featured-next");
+    if(!track||!previous||!next)return;
+    function distance(){const card=track.querySelector(".featured-card");return card?card.getBoundingClientRect().width+18:track.clientWidth*.8;}
+    previous.addEventListener("click",()=>track.scrollBy({left:-distance(),behavior:"smooth"}));
+    next.addEventListener("click",()=>track.scrollBy({left:distance(),behavior:"smooth"}));
+  })();
 
   </script>
 
