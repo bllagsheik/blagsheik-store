@@ -1294,12 +1294,28 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
 }
 @media(prefers-reduced-motion:reduce){.bs-site-header,.bs-primary-nav a,.bs-menu-toggle span{transition:none}}
 
+
+/* Slim rotating brand announcement bar */
+.bs-announcement-bar{position:relative;z-index:101;min-height:34px;display:flex;align-items:center;justify-content:center;padding:6px 14px;background:#173d31;color:#fff;border-bottom:1px solid rgba(215,173,98,.65);text-align:center}
+.bs-announcement-inner{display:flex;align-items:center;justify-content:center;gap:12px;max-width:100%;min-height:20px}
+.bs-announcement-message{margin:0;color:#f8f5ec;font-size:12px;font-weight:650;letter-spacing:.045em;line-height:1.4;transition:opacity .25s ease}
+.bs-announcement-mark{color:#d7ad62;font-size:12px}
+@media(max-width:480px){.bs-announcement-bar{min-height:32px;padding:5px 8px}.bs-announcement-message{font-size:10.5px;letter-spacing:.02em}.bs-announcement-inner{gap:7px}}
+@media(prefers-reduced-motion:reduce){.bs-announcement-message{transition:none}}
+
 </style>
 
 </head>
 
 <body>
 
+  <div class="bs-announcement-bar" role="region" aria-label="Store announcements">
+  <div class="bs-announcement-inner">
+    <span class="bs-announcement-mark" aria-hidden="true">✦</span>
+    <p class="bs-announcement-message" aria-live="polite">Genuine Products • Carefully Selected for You</p>
+    <span class="bs-announcement-mark" aria-hidden="true">✦</span>
+  </div>
+</div>
   <header class="bs-site-header">
     <div class="topbar bs-topbar">
       <a href="./index.html" aria-label="BlagSheik Home" class="bs-brand-link"><img src="./image/blagsheik-logo-transparent.png" alt="BlagSheik - Your Style. Your World." class="brand-logo"></a>
@@ -2123,6 +2139,28 @@ function buildOrderMessage() {
     nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("is-open")){closeMenu();toggle.focus();}});
     window.addEventListener("resize",()=>{if(window.innerWidth>700)closeMenu();});
+  })();
+
+  
+  // Rotate short, factual store announcements without shifting the page layout.
+  (function(){
+    const message=document.querySelector(".bs-announcement-message");
+    if(!message)return;
+    const messages=[
+      "Genuine Products • Carefully Selected for You",
+      "Delivery Available Across Bangladesh • Charges Confirmed at Order",
+      "Easy Ordering • WhatsApp & Messenger Checkout"
+    ];
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    let index=0;
+    window.setInterval(()=>{
+      message.style.opacity="0";
+      window.setTimeout(()=>{
+        index=(index+1)%messages.length;
+        message.textContent=messages[index];
+        message.style.opacity="1";
+      },250);
+    },4500);
   })();
 
   </script>
