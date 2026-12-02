@@ -1315,6 +1315,30 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
 @media(max-width:520px){.trust-strip.bs-benefit-strip{padding:0 12px;gap:9px;margin-bottom:30px}.bs-benefit-card{padding:12px 10px;gap:9px;border-radius:12px}.bs-benefit-icon{flex-basis:32px;width:32px;height:32px;font-size:17px;border-radius:10px}.bs-benefit-card h2{font-size:11.5px}.bs-benefit-card p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.bs-benefit-card{transition:none}}
 
+
+/* Premium four-column BlagSheik footer */
+.bs-premium-footer{margin-top:70px;padding:54px 6% 18px;background:linear-gradient(135deg,#172f26 0%,#203d30 55%,#182c24 100%);color:#f5f1e8;border-top:3px solid #b18a45}
+.bs-footer-main{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.45fr 1fr 1.15fr 1.35fr;gap:34px}
+.bs-footer-logo{display:inline-block;color:#e0bd7c;text-decoration:none;font-size:31px;font-weight:850;letter-spacing:.5px}
+.bs-footer-logo span{font-size:10px;vertical-align:top;margin-left:3px}
+.bs-footer-brand p,.bs-footer-column p{color:#cbd5ce;font-size:13px;line-height:1.8;margin:10px 0}
+.bs-footer-brand .bs-footer-tagline{color:#f3ead8;font-weight:650;margin:8px 0 2px}
+.bs-footer-column h3{margin:5px 0 17px;color:#e0bd7c;font-size:14px;letter-spacing:.04em}
+.bs-footer-column>a{display:block;width:fit-content;margin:11px 0;color:#e8eee9;text-decoration:none;font-size:13px;transition:color .2s,transform .2s}
+.bs-footer-column>a:hover{color:#e0bd7c;transform:translateX(3px)}
+.bs-footer-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.bs-footer-social a{padding:8px 13px;border:1px solid rgba(224,189,124,.5);border-radius:30px;color:#f4e6c9;text-decoration:none;font-size:12px;font-weight:650;transition:background .2s,color .2s}
+.bs-footer-social a:hover{background:#e0bd7c;color:#173d31}
+.bs-footer-column .bs-footer-contact-link{display:flex;justify-content:space-between;gap:16px;width:100%;max-width:220px;padding:10px 12px;border:1px solid rgba(224,189,124,.35);border-radius:9px}
+.bs-footer-contact-link span{color:#e0bd7c}
+.bs-footer-bottom{max-width:1180px;margin:38px auto 0;padding-top:17px;border-top:1px solid rgba(226,226,210,.2);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.bs-footer-bottom p{margin:0;color:#aebbb1;font-size:12px}
+.bs-back-to-top{color:#e0bd7c;text-decoration:none;font-size:12px;font-weight:650}
+.bs-back-to-top:hover{color:#fff}
+@media(max-width:900px){.bs-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media(max-width:520px){.bs-premium-footer{padding:38px 20px 16px;margin-top:48px}.bs-footer-main{grid-template-columns:1fr 1fr;gap:24px 16px}.bs-footer-brand,.bs-footer-contact{grid-column:1/-1}.bs-footer-logo{font-size:28px}.bs-footer-column h3{font-size:13px;margin-bottom:12px}.bs-footer-column>a{font-size:12px;margin:10px 0}.bs-footer-bottom{margin-top:28px;align-items:flex-start;flex-direction:column;gap:9px}}
+@media(prefers-reduced-motion:reduce){.bs-footer-column>a,.bs-footer-social a{transition:none}}
+
 </style>
 
 </head>
@@ -1799,48 +1823,43 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
 </main>
 
   
-<footer>
-  <div class="footer-inner">
-
-    <div class="footer-brand">
-      <h2>BlagSheik</h2>
-      <p>
-        Quality Products. Better Everyday Living.
-      </p>
-      <p>
-        Discover thoughtfully selected products
-        and shop with confidence.
-      </p>
+<footer class="bs-premium-footer">
+  <div class="bs-footer-main">
+    <div class="bs-footer-brand">
+      <a href="./index.html" class="bs-footer-logo" aria-label="BlagSheik homepage">BlagSheik<span>®</span></a>
+      <p class="bs-footer-tagline">Quality Products. Better Everyday Living.</p>
+      <p>Discover thoughtfully selected products and shop with confidence.</p>
+      <div class="bs-footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61596086092568&amp;sk=directory_links" target="_blank" rel="noopener noreferrer" aria-label="Visit BlagSheik on Facebook">Facebook</a>
+        <a href="https://wa.me/8801590056324" target="_blank" rel="noopener noreferrer" aria-label="Contact BlagSheik on WhatsApp">WhatsApp</a>
+      </div>
     </div>
-
-    <div class="footer-column">
-      <h3>Quick Links</h3>
-      <a href="#">Home</a>
-      <a href="#products">Our Products</a>
+    <div class="bs-footer-column">
+      <h3>Explore</h3>
+      <a href="./index.html">Home</a>
+      <a href="#products">Shop Products</a>
+      <a href="#featured-products">Featured Products</a>
       <a href="#cart">Shopping Cart</a>
-      <a href="./delivery-shipping.html">Delivery &amp; Shipping Policy</a>
-      <a href="./return-exchange.html">Return &amp; Exchange Policy</a>
+      <a href="#faq">FAQs</a>
+    </div>
+    <div class="bs-footer-column">
+      <h3>Customer Care</h3>
       <a href="./contact.html">Contact Us</a>
-      <a href="#faq">Frequently Asked Questions</a>
+      <a href="./delivery-shipping.html">Delivery &amp; Shipping</a>
+      <a href="./return-exchange.html">Returns &amp; Exchanges</a>
+      <a href="#how-to-order">How to Order</a>
+      <a href="#payment-methods">Payment Methods</a>
     </div>
-
-    <div class="footer-column">
-      <h3>Contact Us</h3>
-      <a href="https://wa.me/8801590056324"
-         target="_blank" rel="noopener noreferrer">
-        WhatsApp
-      </a>
-      <a href="https://www.facebook.com/profile.php?id=61596086092568&sk=directory_links"
-         target="_blank" rel="noopener noreferrer">
-        Facebook Page
-      </a>
-      <p>We're happy to assist you with your orders.</p>
+    <div class="bs-footer-column bs-footer-contact">
+      <h3>We're Here to Help</h3>
+      <p>Questions about a product or order? Reach us through your preferred channel.</p>
+      <a class="bs-footer-contact-link" href="https://wa.me/8801590056324" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span>↗</span></a>
+      <a class="bs-footer-contact-link" href="https://www.facebook.com/profile.php?id=61596086092568&amp;sk=directory_links" target="_blank" rel="noopener noreferrer">Visit Facebook Page <span>↗</span></a>
     </div>
-
   </div>
-
-  <div class="footer-bottom">
-    &copy; 2026 BlagSheik. All rights reserved.
+  <div class="bs-footer-bottom">
+    <p>© 2026 BlagSheik. All rights reserved.</p>
+    <a href="#top" class="bs-back-to-top">Back to top ↑</a>
   </div>
 </footer>
 
