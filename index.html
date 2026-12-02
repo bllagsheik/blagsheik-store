@@ -1339,7 +1339,54 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
 @media(max-width:520px){.bs-premium-footer{padding:38px 20px 16px;margin-top:48px}.bs-footer-main{grid-template-columns:1fr 1fr;gap:24px 16px}.bs-footer-brand,.bs-footer-contact{grid-column:1/-1}.bs-footer-logo{font-size:28px}.bs-footer-column h3{font-size:13px;margin-bottom:12px}.bs-footer-column>a{font-size:12px;margin:10px 0}.bs-footer-bottom{margin-top:28px;align-items:flex-start;flex-direction:column;gap:9px}}
 @media(prefers-reduced-motion:reduce){.bs-footer-column>a,.bs-footer-social a{transition:none}}
 
-</style>
+
+    /* FINAL HOMEPAGE POLISH — consistent BlagSheik section rhythm */
+    main > section { box-sizing: border-box; }
+    main > section:not(.hero) { scroll-margin-top: 105px; }
+    .bs-category-section, .featured-section, #products, .trust-section,
+    .how-to-order, .payment-methods {
+      width: min(100% - 40px, 1150px);
+      margin-left: auto; margin-right: auto;
+    }
+    .bs-category-section { margin-top: 42px; margin-bottom: 54px; }
+    .featured-section, #products { margin-top: 48px; margin-bottom: 58px; }
+    .trust-section { margin-top: 58px; margin-bottom: 58px; }
+    .how-to-order { margin-top: 48px; margin-bottom: 48px; }
+    .payment-methods { margin-top: 34px; margin-bottom: 48px; }
+    .feedback-section, .faq-section { margin-top: 58px; margin-bottom: 58px; }
+    .bs-category-heading h2, .featured-section h2, #products > h2,
+    .feedback-section h2, .trust-section h2, .how-to-order h2,
+    .payment-methods h2, .faq-section .section-heading h2 {
+      letter-spacing: -0.025em; line-height: 1.2;
+    }
+    .bs-category-heading p, .how-to-order-intro, .trust-section > p {
+      max-width: 650px; margin-left: auto; margin-right: auto; line-height: 1.7;
+    }
+    .featured-grid, .product-grid, .trust-items, .order-steps, .payment-grid {
+      align-items: stretch;
+    }
+    .featured-card, .product-card, .trust-item, .order-step, .payment-card {
+      min-width: 0; height: 100%;
+    }
+    .feedback-section, .faq-item, .payment-card, .order-step, .trust-item {
+      border-color: #e8dfcf;
+    }
+    @media (max-width: 700px) {
+      .bs-category-section, .featured-section, #products, .trust-section,
+      .how-to-order, .payment-methods { width: calc(100% - 28px); }
+      .bs-category-section { margin-top: 30px; margin-bottom: 38px; }
+      .featured-section, #products { margin-top: 36px; margin-bottom: 42px; }
+      .trust-section { margin-top: 40px; margin-bottom: 40px; padding: 32px 16px; }
+      .how-to-order, .payment-methods { margin-top: 32px; margin-bottom: 36px; }
+      .feedback-section, .faq-section { margin-top: 40px; margin-bottom: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .featured-card, .bs-benefit-card, .bs-category-tile {
+        transition: none !important;
+      }
+    }
+
+  </style>
 
 </head>
 
