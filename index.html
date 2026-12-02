@@ -1417,6 +1417,55 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
       .bs-skip-link { transition: none; }
     }
 
+
+    /* Cart and checkout usability improvements */
+    #cart-items { margin: 18px 0; }
+    .cart-empty-state {
+      display: grid; justify-items: center; gap: 8px;
+      padding: 30px 18px; border: 1px dashed #d9d2c4;
+      border-radius: 16px; background: #faf9f5; text-align: center;
+      color: #526159;
+    }
+    .cart-empty-state > span { font-size: 30px; }
+    .cart-empty-state strong { color: #193e34; font-size: 17px; }
+    .cart-empty-state p { margin: 0; }
+    .cart-empty-state a { color: #8a6425; font-weight: 700; text-decoration: underline; }
+    .cart-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 18px; margin-bottom: 12px;
+      border: 1px solid #e9e3d7; border-radius: 15px; background: #fff;
+    }
+    .cart-item-details { display: grid; gap: 5px; min-width: 0; }
+    .cart-item-details strong { color: #193e34; overflow-wrap: anywhere; }
+    .cart-item-details span { color: #68736c; font-size: 14px; }
+    .cart-item-details .cart-item-subtotal { color: #8a6425; font-weight: 700; }
+    .quantity-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .quantity-controls button {
+      min-width: 36px; min-height: 36px; border: 1px solid #dcd5c8;
+      border-radius: 9px; background: #faf9f5; color: #193e34; font-weight: 700;
+      cursor: pointer;
+    }
+    .quantity-controls .remove-btn { padding: 0 12px; color: #9a3e35; }
+    #checkout-whatsapp:disabled, #checkout-messenger:disabled {
+      opacity: .48; cursor: not-allowed; filter: grayscale(.2);
+    }
+    #cart .checkout-form { display: grid; gap: 9px; max-width: 680px; }
+    #cart .checkout-form input, #cart .checkout-form textarea,
+    #cart .checkout-form select {
+      width: 100%; min-height: 46px; padding: 11px 13px;
+      border: 1px solid #dcd5c8; border-radius: 10px;
+      background: #fff; color: #253a31; font: inherit;
+    }
+    #cart .checkout-form input:focus, #cart .checkout-form textarea:focus,
+    #cart .checkout-form select:focus {
+      outline: 3px solid rgba(184, 138, 50, .22); border-color: #b88a32;
+    }
+    @media (max-width: 620px) {
+      .cart-row { align-items: stretch; flex-direction: column; gap: 12px; }
+      .quantity-controls { justify-content: flex-start; }
+      #checkout-whatsapp, #checkout-messenger { width: 100%; margin: 6px 0; }
+    }
+
   </style>
 
 </head>
@@ -1717,11 +1766,11 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
     </select>
   </div>
 
-  <button class="btn" onclick="checkoutWhatsApp()">
+  <button class="btn" id="checkout-whatsapp" type="button" onclick="checkoutWhatsApp()" disabled>
     Order via WhatsApp
   </button>
 
-  <button class="btn" onclick="checkoutMessenger()">
+  <button class="btn" id="checkout-messenger" type="button" onclick="checkoutMessenger()" disabled>
     Order via Messenger
   </button>
 
@@ -2024,42 +2073,42 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
       updateCart();
     }
 
+    function escapeCartText(value) {
+      return String(value).replace(/[&<>"']/g, function(character) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character];
+      });
+    }
+
     function updateCart() {
       const items = document.getElementById("cart-items");
       const totalElement = document.getElementById("cart-total");
-
+      const whatsappButton = document.getElementById("checkout-whatsapp");
+      const messengerButton = document.getElementById("checkout-messenger");
       const cartCount = cart.reduce(function(sum, item) {
         return sum + item.quantity;
       }, 0);
 
       document.getElementById("cart-count").textContent = cartCount;
+      if (whatsappButton) whatsappButton.disabled = cart.length === 0;
+      if (messengerButton) messengerButton.disabled = cart.length === 0;
 
       if (cart.length === 0) {
-        items.textContent = "Your cart is empty.";
+        items.innerHTML = '<div class="cart-empty-state"><span aria-hidden="true">🛍️</span><strong>Your cart is waiting for you.</strong><p>Add a product to see it here.</p><a href="#products">Explore products</a></div>';
       } else {
         items.innerHTML = cart.map(function(item, index) {
           const itemSubtotal = item.price * item.quantity;
-
           return `
             <div class="cart-row">
               <div class="cart-item-details">
-                <strong>${item.name}</strong>
+                <strong>${escapeCartText(item.name)}</strong>
                 <span>৳${item.price.toLocaleString("en-US")} each</span>
-                <span class="cart-item-subtotal">
-                  Subtotal: ৳${itemSubtotal.toLocaleString("en-US")}
-                </span>
+                <span class="cart-item-subtotal">Subtotal: ৳${itemSubtotal.toLocaleString("en-US")}</span>
               </div>
-
-              <div class="quantity-controls">
-                <button class="quantity-btn"
-                  onclick="changeQuantity(${index}, -1)"
-                  aria-label="Decrease quantity">−</button>
-                <strong>${item.quantity}</strong>
-                <button class="quantity-btn"
-                  onclick="changeQuantity(${index}, 1)"
-                  aria-label="Increase quantity">+</button>
-                <button class="remove-btn"
-                  onclick="removeFromCart(${index})">Remove</button>
+              <div class="quantity-controls" aria-label="Quantity controls for ${escapeCartText(item.name)}">
+                <button class="quantity-btn" type="button" onclick="changeQuantity(${index}, -1)" aria-label="Decrease ${escapeCartText(item.name)} quantity">−</button>
+                <strong aria-live="polite">${item.quantity}</strong>
+                <button class="quantity-btn" type="button" onclick="changeQuantity(${index}, 1)" aria-label="Increase ${escapeCartText(item.name)} quantity">+</button>
+                <button class="remove-btn" type="button" onclick="removeFromCart(${index})" aria-label="Remove ${escapeCartText(item.name)} from cart">Remove</button>
               </div>
             </div>
           `;
@@ -2069,9 +2118,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
       const total = cart.reduce(function(sum, item) {
         return sum + (item.price * item.quantity);
       }, 0);
-
-      totalElement.textContent =
-        "Total: ৳" + total.toLocaleString("en-US");
+      totalElement.textContent = "Total: ৳" + total.toLocaleString("en-US");
     }
 
 
@@ -2089,6 +2136,13 @@ function buildOrderMessage() {
 
   if (!name || !phone || !address || !paymentMethod) {
     alert("Please fill in your name, phone number, delivery address, and payment method.");
+    return null;
+  }
+
+  const phoneDigits = phone.replace(/\\D/g, "");
+  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+    alert("Please enter a valid phone number (7 to 15 digits).");
+    document.getElementById("customer-phone").focus();
     return null;
   }
 
