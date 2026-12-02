@@ -1386,11 +1386,43 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
       }
     }
 
+
+
+    /* Accessibility polish: keyboard users can jump straight to the store content. */
+    .bs-skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10000;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: #173f35;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+    .bs-skip-link:focus {
+      transform: translateY(0);
+      outline: 3px solid #d5ad58;
+      outline-offset: 3px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #b88a32;
+      outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bs-skip-link { transition: none; }
+    }
+
   </style>
 
 </head>
 
 <body>
+  <a class="bs-skip-link" href="#main-content">Skip to main content</a>
 
   <div class="bs-announcement-bar" role="region" aria-label="Store announcements">
   <div class="bs-announcement-inner">
@@ -1413,7 +1445,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero blagsheik-home-carousel" aria-label="Featured BlagSheik promotions">
   <div class="bs-banner-track">
     <article class="bs-banner-slide is-active" data-slide="0">
