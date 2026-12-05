@@ -1615,6 +1615,35 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
   .featured-card:hover > img{transform:none}
 }
 
+
+/* Featured product photos — wide edge-to-edge reference layout */
+.featured-section .featured-card > img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3 / 2;
+  object-fit:cover;
+  object-position:center;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:#f4f0e7;
+  box-shadow:none;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.featured-section .featured-card:hover > img{
+  transform:scale(1.045);
+}
+.featured-section .featured-card-info{position:relative}
+@media(max-width:480px){
+  .featured-section .featured-card > img{aspect-ratio:3 / 2;height:auto;padding:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .featured-section .featured-card > img{transition:none}
+  .featured-section .featured-card:hover > img{transform:none}
+}
+
 </style>
 
   <script type="application/ld+json">
