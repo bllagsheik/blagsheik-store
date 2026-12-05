@@ -1521,6 +1521,60 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
   .sale-price-wrap{gap:7px 9px}
 }
 
+
+/* Premium product image presentation */
+.product-card img:not(.related-thumb),
+.featured-card img:not(.related-thumb){
+  display:block;
+  width:100%;
+  aspect-ratio:1 / 1;
+  object-fit:contain;
+  padding:clamp(10px,2vw,18px);
+  background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#f8f6f0 58%,#eee9dc 100%);
+  border:1px solid rgba(190,164,111,.24);
+  border-radius:14px;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;
+}
+.product-card,
+.featured-card{overflow:hidden}
+.product-card a:has(img),
+.featured-card a:has(img){display:block;overflow:hidden;border-radius:14px}
+.product-card a:hover img,
+.featured-card a:hover img{transform:scale(1.045);box-shadow:0 12px 28px rgba(29,48,39,.12)}
+.product-image{
+  display:block;
+  width:100%;
+  max-width:100%;
+  aspect-ratio:1 / 1;
+  object-fit:contain;
+  padding:clamp(14px,2.5vw,24px);
+  background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#f8f6f0 60%,#eee9dc 100%);
+  border:1px solid rgba(190,164,111,.28);
+  border-radius:18px;
+  box-shadow:0 12px 32px rgba(30,47,38,.07);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;
+}
+.product-image:hover{transform:scale(1.018);box-shadow:0 16px 38px rgba(30,47,38,.12)}
+.related-thumb{
+  width:68px;
+  height:68px;
+  flex:0 0 68px;
+  object-fit:contain;
+  padding:5px;
+  background:linear-gradient(145deg,#fff 0%,#f3f0e8 100%);
+  border:1px solid rgba(190,164,111,.25);
+  border-radius:10px;
+}
+@media(max-width:600px){
+  .product-card img:not(.related-thumb),.featured-card img:not(.related-thumb){padding:9px;border-radius:11px}
+  .product-image{padding:12px;border-radius:14px}
+  .related-thumb{width:58px;height:58px;flex-basis:58px}
+}
+@media(prefers-reduced-motion:reduce){
+  .product-card img,.featured-card img,.product-image{transition:none}
+  .product-card a:hover img,.featured-card a:hover img,.product-image:hover{transform:none}
+}
+
 </style>
 
   <script type="application/ld+json">
