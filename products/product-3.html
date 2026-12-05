@@ -206,7 +206,22 @@
       .product-details * { scroll-behavior: auto !important; }
     }
 
-  </style>
+  
+/* BlagSheik sale pricing */
+.sale-price-wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:14px 0}
+.sale-price{color:#a87925;font-size:clamp(21px,2.4vw,27px);font-weight:850;line-height:1.15}
+.old-price{color:#858b86;font-size:15px;font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}
+.discount-badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:6px;background:#b83232;color:#fff;font-size:12px;font-weight:800;letter-spacing:.35px;white-space:nowrap}
+.featured-card .sale-price-wrap{margin:10px 0 0;gap:6px 8px}
+.featured-card .sale-price{font-size:19px}
+.featured-card .old-price{font-size:12px}
+.featured-card .discount-badge{font-size:10px;padding:4px 7px}
+.product .sale-price-wrap{margin:12px 0 15px}
+.product .sale-price{font-size:22px}
+.product .old-price{font-size:14px}
+@media(max-width:480px){.sale-price-wrap{gap:7px}.discount-badge{font-size:11px}}
+
+</style>
 
 
   <script type="application/ld+json">
@@ -220,6 +235,7 @@
   "offers": {
     "@type": "Offer",
     "price": 1849,
+    "priceSpecification": {"@type":"UnitPriceSpecification","price":1849,"priceCurrency":"BDT"},
     "priceCurrency": "BDT",
     "availability": "https://schema.org/InStock",
     "url": "https://bllagsheik.github.io/blagsheik-store/products/product-3.html"
@@ -246,7 +262,7 @@
     <section aria-labelledby="product-title">
       <div class="eyebrow">BlagSheik Collection</div>
       <h1 id="product-title">Elegant Women's White Handbag – Timeless Style &amp; Sophistication</h1>
-      <p class="price">৳1,849</p>
+      <div class="sale-price-wrap" aria-label="Sale price ৳1,849, original price ৳2,060, 10% off"><span class="sale-price">৳1,849</span><span class="old-price">৳2,060</span><span class="discount-badge">10% OFF</span></div>
       <span class="stock-badge" aria-label="In stock and available to order">In Stock</span>
 
       <h2>Product Description</h2>
@@ -270,7 +286,7 @@
         <p><strong>Hardware:</strong> Gold-tone details</p>
         <p><strong>Decoration:</strong> Deer-shaped charm</p>
         <p><strong>Strap:</strong> Detachable shoulder strap</p>
-        <p><strong>Listed price:</strong> ৳1,849</p>
+        <p><strong>Sale price:</strong> ৳1,849 <span class="old-price">৳2,060</span> <span class="discount-badge">10% OFF</span></p>
         <p><strong>Ordering:</strong> WhatsApp or Facebook Messenger</p>
         <p>Please contact us to confirm the material, dimensions and included accessories before ordering.</p>
       </div>
@@ -295,10 +311,10 @@
     <h2 id="more-products-title">Find Something You’ll Love</h2>
     <p class="discovery-intro">Explore more thoughtfully selected essentials from our collection.</p>
     <div class="seo-related-grid">
-      <a class="seo-related-link" href="../products/product-1.html"><img class="related-thumb" src="../image/product-1.jpg" alt="" loading="lazy"><span class="related-copy"><span class="related-name">Kemei KM-6330 3-in-1 Grooming Kit</span><span class="related-price">৳1,299</span></span><span class="related-arrow" aria-hidden="true">›</span></a>
-      <a class="seo-related-link" href="../products/product-2.html"><img class="related-thumb" src="../image/product-2.jpg" alt="" loading="lazy"><span class="related-copy"><span class="related-name">Smart Watch with Bluetooth Calling – Premium Gold Edition</span><span class="related-price">৳1,599</span></span><span class="related-arrow" aria-hidden="true">›</span></a>
-      <a class="seo-related-link" href="../products/product-4.html"><img class="related-thumb" src="../image/product-4.jpg" alt="" loading="lazy"><span class="related-copy"><span class="related-name">1.8L Multifunctional Electric Cooking Pot</span><span class="related-price">৳889</span></span><span class="related-arrow" aria-hidden="true">›</span></a>
-      <a class="seo-related-link" href="../products/product-5.html"><img class="related-thumb" src="../image/product-5.jpg" alt="" loading="lazy"><span class="related-copy"><span class="related-name">HTC AT-538 Professional Hair Trimmer</span><span class="related-price">৳699</span></span><span class="related-arrow" aria-hidden="true">›</span></a>
+      <a class="seo-related-link" href="../products/product-1.html"><img class="related-thumb" src="../image/product-1.jpg" alt="" loading="lazy"><span class="related-copy"><span class="related-name">Kemei KM-6330 3-in-1 Grooming Kit</span><span class="related-price">৳1,299 <span class="old-price">৳1,450</span> <span class="discount-badge">10% OFF</span></span></span><span class="related-arrow" aria-hidden="true">›</span></a>
+      <a class="seo-related-link" href="../products/product-2.html"><img class="related-thumb" src="../image/product-2.jpg" alt="" loading="lazy"><span class="related-copy"><span class="related-name">Smart Watch with Bluetooth Calling – Premium Gold Edition</span><span class="related-price">৳1,599 <span class="old-price">৳1,830</span> <span class="discount-badge">13% OFF</span></span></span><span class="related-arrow" aria-hidden="true">›</span></a>
+      <a class="seo-related-link" href="../products/product-4.html"><img class="related-thumb" src="../image/product-4.jpg" alt="" loading="lazy"><span class="related-copy"><span class="related-name">1.8L Multifunctional Electric Cooking Pot</span><span class="related-price">৳889 <span class="old-price">৳1,030</span> <span class="discount-badge">14% OFF</span></span></span><span class="related-arrow" aria-hidden="true">›</span></a>
+      <a class="seo-related-link" href="../products/product-5.html"><img class="related-thumb" src="../image/product-5.jpg" alt="" loading="lazy"><span class="related-copy"><span class="related-name">HTC AT-538 Professional Hair Trimmer</span><span class="related-price">৳699 <span class="old-price">৳900</span> <span class="discount-badge">22% OFF</span></span></span><span class="related-arrow" aria-hidden="true">›</span></a>
     </div>
     <nav class="seo-help-links" aria-label="Shopping information">
       <a href="../delivery-shipping.html">Delivery &amp; Shipping</a>
