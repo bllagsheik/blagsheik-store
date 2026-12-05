@@ -1466,7 +1466,22 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
       #checkout-whatsapp, #checkout-messenger { width: 100%; margin: 6px 0; }
     }
 
-  </style>
+  
+/* BlagSheik sale pricing */
+.sale-price-wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:14px 0}
+.sale-price{color:#a87925;font-size:clamp(21px,2.4vw,27px);font-weight:850;line-height:1.15}
+.old-price{color:#858b86;font-size:15px;font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}
+.discount-badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:6px;background:#b83232;color:#fff;font-size:12px;font-weight:800;letter-spacing:.35px;white-space:nowrap}
+.featured-card .sale-price-wrap{margin:10px 0 0;gap:6px 8px}
+.featured-card .sale-price{font-size:19px}
+.featured-card .old-price{font-size:12px}
+.featured-card .discount-badge{font-size:10px;padding:4px 7px}
+.product .sale-price-wrap{margin:12px 0 15px}
+.product .sale-price{font-size:22px}
+.product .old-price{font-size:14px}
+@media(max-width:480px){.sale-price-wrap{gap:7px}.discount-badge{font-size:11px}}
+
+</style>
 
   <script type="application/ld+json">
   {
@@ -1594,7 +1609,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
           <div class="featured-card-info">
             <span class="featured-card-label">Featured</span>
             <h3>Kemei KM-6330 3-in-1 Grooming Kit</h3>
-            <p class="price">৳1,299</p>
+            <div class="sale-price-wrap" aria-label="Sale price ৳1,299, original price ৳1,450, 10% off"><span class="sale-price">৳1,299</span><span class="old-price">৳1,450</span><span class="discount-badge">10% OFF</span></div>
           </div>
         </a>
         <a class="featured-card" href="./products/product-2.html">
@@ -1602,7 +1617,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
           <div class="featured-card-info">
             <span class="featured-card-label">Featured</span>
             <h3>Smart Watch – Premium Gold Edition</h3>
-            <p class="price">৳1,599</p>
+            <div class="sale-price-wrap" aria-label="Sale price ৳1,599, original price ৳1,830, 13% off"><span class="sale-price">৳1,599</span><span class="old-price">৳1,830</span><span class="discount-badge">13% OFF</span></div>
           </div>
         </a>
         <a class="featured-card" href="./products/product-3.html">
@@ -1610,7 +1625,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
           <div class="featured-card-info">
             <span class="featured-card-label">Featured</span>
             <h3>Elegant Women's White Handbag</h3>
-            <p class="price">৳1,849</p>
+            <div class="sale-price-wrap" aria-label="Sale price ৳1,849, original price ৳2,060, 10% off"><span class="sale-price">৳1,849</span><span class="old-price">৳2,060</span><span class="discount-badge">10% OFF</span></div>
           </div>
         </a>
         <a class="featured-card" href="./products/product-4.html">
@@ -1618,7 +1633,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
           <div class="featured-card-info">
             <span class="featured-card-label">Featured</span>
             <h3>1.8L Electric Cooking Pot</h3>
-            <p class="price">৳889</p>
+            <div class="sale-price-wrap" aria-label="Sale price ৳889, original price ৳1,030, 14% off"><span class="sale-price">৳889</span><span class="old-price">৳1,030</span><span class="discount-badge">14% OFF</span></div>
           </div>
         </a>
       </div>
@@ -1664,7 +1679,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
     </a>
 
     <p class="description">Everyday grooming essentials in one kit.</p>
-    <div class="price">৳1,299</div>
+    <div class="sale-price-wrap" aria-label="Sale price ৳1,299, original price ৳1,450, 10% off"><span class="sale-price">৳1,299</span><span class="old-price">৳1,450</span><span class="discount-badge">10% OFF</span></div>
 
     <button class="btn" onclick="addToCart('Kemei KM-6330 3-in-1 Grooming Kit', 1299)">
       Add to Cart
@@ -1689,7 +1704,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
       A premium gold-edition smart watch for modern everyday style.
     </p>
 
-    <div class="price">৳1,599</div>
+    <div class="sale-price-wrap" aria-label="Sale price ৳1,599, original price ৳1,830, 13% off"><span class="sale-price">৳1,599</span><span class="old-price">৳1,830</span><span class="discount-badge">13% OFF</span></div>
 
     <button class="btn"
       onclick="addToCart('Smart Watch with Bluetooth Calling – Premium Gold Edition', 1599)">
@@ -1715,7 +1730,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
       Elegant quilted white handbag with dual handles, gold-tone details, deer charm & detachable shoulder strap.
     </p>
 
-    <div class="price">৳1,849</div>
+    <div class="sale-price-wrap" aria-label="Sale price ৳1,849, original price ৳2,060, 10% off"><span class="sale-price">৳1,849</span><span class="old-price">৳2,060</span><span class="discount-badge">10% OFF</span></div>
 
     <button class="btn"
       onclick="addHandbagToCart()">
@@ -1740,7 +1755,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
       1.8L cooking pot for cooking, steaming and boiling, with non-stick interior and two heat settings.
     </p>
 
-    <div class="price">৳889</div>
+    <div class="sale-price-wrap" aria-label="Sale price ৳889, original price ৳1,030, 14% off"><span class="sale-price">৳889</span><span class="old-price">৳1,030</span><span class="discount-badge">14% OFF</span></div>
 
     <button class="btn"
       onclick="addToCart('1.8L Multifunctional Electric Cooking Pot', 889)">
@@ -1759,7 +1774,7 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
               <h3>HTC AT-538 Professional Hair Trimmer</h3>
             </a>
             <p class="description">Precision T-blade trimmer with four guide combs (1mm, 3mm, 5mm, 7mm), charging cable, clipper oil and cleaning brush.</p>
-            <div class="price">৳699</div>
+            <div class="sale-price-wrap" aria-label="Sale price ৳699, original price ৳900, 22% off"><span class="sale-price">৳699</span><span class="old-price">৳900</span><span class="discount-badge">22% OFF</span></div>
             <button class="btn" type="button" onclick="addToCart('HTC AT-538 Professional Hair Trimmer', 699)">Add to Cart</button>
           </div>
         </article>
