@@ -221,6 +221,46 @@
 .product .old-price{font-size:14px}
 @media(max-width:480px){.sale-price-wrap{gap:7px}.discount-badge{font-size:11px}}
 
+
+/* Luxury champagne-gold discount treatment */
+.discount-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:6px 11px;
+  border:1px solid #c5a15d;
+  border-radius:5px;
+  background:linear-gradient(135deg,#173c32 0%,#102b24 58%,#244b3c 100%);
+  color:#f2d89d;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 9px rgba(22,48,39,.16);
+  font-family:inherit;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:1px;
+  line-height:1;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.discount-badge::before{
+  content:"✦";
+  color:#d7b56f;
+  font-size:10px;
+  line-height:1;
+}
+.old-price{
+  color:#8a8b82;
+  font-weight:550;
+  text-decoration-color:#b7a995;
+}
+.sale-price-wrap{gap:9px 11px}
+.featured-card .discount-badge{font-size:9px;padding:5px 8px;letter-spacing:.8px}
+.product .discount-badge{font-size:10px}
+@media(max-width:480px){
+  .discount-badge{padding:5px 8px;font-size:10px}
+  .sale-price-wrap{gap:7px 9px}
+}
+
 </style>
 
 
