@@ -1575,6 +1575,46 @@ header nav a:hover:after,header nav a:focus-visible:after{right:0}
   .product-card a:hover img,.featured-card a:hover img,.product-image:hover{transform:none}
 }
 
+
+/* Featured products: edge-to-edge landscape imagery */
+.featured-card{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.featured-card > img{
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  height:auto;
+  aspect-ratio:3 / 2;
+  object-fit:cover;
+  object-position:center;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:16px 16px 0 0;
+  background:#f1eee6;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.featured-card:hover > img{
+  transform:scale(1.035);
+}
+.featured-card:has(> img){
+  overflow:hidden;
+}
+@media(max-width:600px){
+  .featured-card > img{
+    aspect-ratio:3 / 2;
+    padding:0;
+    border-radius:13px 13px 0 0;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .featured-card > img{transition:none}
+  .featured-card:hover > img{transform:none}
+}
+
 </style>
 
   <script type="application/ld+json">
